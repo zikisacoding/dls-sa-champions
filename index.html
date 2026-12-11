@@ -7,108 +7,266 @@
 <title>DLS SA CHAMPIONS</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#071b16;
- color:white;
-}
-header{
- background:#00a86b;
- padding:25px 15px;
- text-align:center;
-}
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-nav{
- display:flex;
- justify-content:center;
- gap:18px;
- padding:15px;
- background:#102b23;
- flex-wrap:wrap;
-}
-nav a{color:white;text-decoration:none;font-weight:bold}
-main{padding:20px;max-width:850px;margin:auto}
-.hero{
- text-align:center;
- padding:45px 15px;
- background:linear-gradient(135deg,#075b3d,#102b23);
- border-radius:14px;
-}
-.hero h2{font-size:30px;margin-top:0}
-.button{
- display:inline-block;
- background:#00c77b;
- color:#062319;
- padding:13px 22px;
- border-radius:7px;
- font-weight:bold;
- text-decoration:none;
- margin-top:12px;
-}
-.card{
- background:#12352a;
- padding:20px;
- border-radius:12px;
- margin-top:18px;
-}
-.card h3{color:#00d68a}
-footer{
- text-align:center;
- padding:25px;
- color:#aaa;
-}
+body{margin:0;background:#08111f;color:#fff;font-family:Arial,sans-serif}
+header{background:#101e32;padding:22px 15px;text-align:center;border-bottom:3px solid #00d68f}
+header h1{color:#00e69a;margin:0;font-size:25px}
+header p{color:#b9c8d8}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#101e32}
+nav button{white-space:nowrap}
+button{background:#00c985;color:#04140e;border:0;border-radius:7px;padding:12px 16px;font-weight:bold;cursor:pointer}
+button.secondary{background:#263b53;color:white}
+button.danger{background:#d94b55;color:white}
+main{max-width:850px;margin:auto;padding:16px}
+section{display:none}
+section.active{display:block}
+.card{background:#14243a;border:1px solid #29415e;padding:17px;border-radius:12px;margin:13px 0}
+h2{color:#00e69a}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border-radius:7px;border:1px solid #48617d;background:#091525;color:white}
+label{color:#c5d3e3;font-size:14px}
+small{color:#9eb0c5}
+.stat{display:inline-block;background:#203a50;padding:12px;border-radius:8px;margin:4px}
+.empty{color:#aabbd0;padding:15px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #33465d;text-align:left}
+footer{text-align:center;color:#8295aa;padding:30px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🏆 DLS SA CHAMPIONS</h1>
-<p>South Africa's Home of DLS 27 Football</p>
+<p>South Africa's Dream League Soccer Tournament Platform</p>
 </header>
 
 <nav>
-<a href="#home">Home</a>
-<a href="#tournaments">Tournaments</a>
-<a href="#players">Players</a>
-<a href="#about">About</a>
+<button onclick="show('home')">Home</button>
+<button onclick="show('tournaments')">Tournaments</button>
+<button onclick="show('register')">Register</button>
+<button onclick="show('create')">Create Tournament</button>
+<button onclick="show('standings')">Standings</button>
+<button onclick="show('admin')">Owner Admin</button>
 </nav>
 
-<main id="home">
-
-<section class="hero">
-<h2>WELCOME TO THE CHAMPIONS LEAGUE!</h2>
-<p>Compete. Win. Become a Champion.</p>
-<p>South African DLS 27 players, your competition starts here!</p>
-<a class="button" href="#tournaments">Explore Tournaments</a>
+<main>
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome, Champions!</h2>
+<p>Compete against other DLS players across South Africa.</p>
+<button onclick="show('tournaments')">EXPLORE TOURNAMENTS</button>
+</div>
+<div class="card">
+<h2>Our Platform</h2>
+<div class="stat">🏆 Tournaments</div>
+<div class="stat">⚽ Players</div>
+<div class="stat">📊 Rankings</div>
+<p>Register, compete, submit results and climb the rankings.</p>
+</div>
+<div class="card">
+<h2>How to participate</h2>
+<p>1. Register as a player.</p>
+<p>2. Find a tournament.</p>
+<p>3. Join and compete.</p>
+<p>4. Submit your match results.</p>
+</div>
 </section>
 
-<section class="card" id="tournaments">
-<h3>🏆 TOURNAMENTS</h3>
-<p>Join exciting DLS 27 competitions.</p>
-<p>Individual and team tournaments coming soon.</p>
-<p><strong>Status:</strong> Preparing for launch</p>
+<section id="tournaments">
+<h2>Available Tournaments</h2>
+<div id="tournamentList"></div>
 </section>
 
-<section class="card" id="players">
-<h3>⚽ PLAYER COMMUNITY</h3>
-<p>Meet other South African DLS players.</p>
-<p>Compete for recognition and championship glory.</p>
+<section id="register">
+<div class="card">
+<h2>Player Registration</h2>
+<label>Player name</label>
+<input id="playerName" placeholder="Enter your gaming name">
+<label>WhatsApp number</label>
+<input id="playerPhone" placeholder="Your contact number">
+<label>DLS team name</label>
+<input id="teamName" placeholder="Your team name">
+<button onclick="registerPlayer()">Register Player</button>
+<p id="registerMessage"></p>
+</div>
 </section>
 
-<section class="card" id="about">
-<h3>ABOUT US</h3>
-<p>DLS SA CHAMPIONS is a platform designed to bring South African Dream League Soccer players together through organised competitions.</p>
+<section id="create">
+<div class="card">
+<h2>Create a Tournament</h2>
+<label>Tournament name</label>
+<input id="tName" placeholder="e.g. DLS SA Championship">
+<label>Maximum players</label>
+<select id="tLimit">
+<option value="8">8 players</option>
+<option value="16">16 players</option>
+<option value="32">32 players</option>
+<option value="64">64 players</option>
+</select>
+<label>Tournament format</label>
+<select id="tFormat">
+<option>Knockout</option>
+<option>League</option>
+<option>League and Knockout</option>
+</select>
+<button onclick="createTournament()">Create Tournament</button>
+<p id="createMessage"></p>
+</div>
 </section>
 
+<section id="standings">
+<h2>League Standings</h2>
+<div class="card">
+<table>
+<thead><tr><th>Player</th><th>Played</th><th>Won</th><th>Points</th></tr></thead>
+<tbody id="standingsBody"></tbody>
+</table>
+</div>
+</section>
+
+<section id="admin">
+<div class="card">
+<h2>Owner Administration</h2>
+<p>Manage your tournaments and record match results.</p>
+<label>Select tournament</label>
+<select id="adminTournament"></select>
+<label>Player 1</label>
+<input id="matchPlayer1" placeholder="Player 1 name">
+<label>Player 2</label>
+<input id="matchPlayer2" placeholder="Player 2 name">
+<label>Player 1 goals</label>
+<input id="score1" type="number" min="0" placeholder="0">
+<label>Player 2 goals</label>
+<input id="score2" type="number" min="0" placeholder="0">
+<button onclick="saveResult()">Save Match Result</button>
+<p id="resultMessage"></p>
+</div>
+<div class="card">
+<h2>Player Directory</h2>
+<div id="playerList"></div>
+</div>
+<div class="card">
+<h2>Match History</h2>
+<div id="matchHistory"></div>
+</div>
+</section>
 </main>
 
 <footer>
-<p>© 2026 DLS SA CHAMPIONS</p>
-<p>Built for South African DLS players 🇿🇦</p>
+DLS SA CHAMPIONS © 2026<br>
+Built for South African DLS players.
 </footer>
 
+<script>
+const getData=(key,fallback)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
+const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+let players=getData("dlsPlayers",[]);
+let tournaments=getData("dlsTournaments",[]);
+let matches=getData("dlsMatches",[]);
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+render();
+}
+
+function registerPlayer(){
+const name=document.getElementById("playerName").value.trim();
+const phone=document.getElementById("playerPhone").value.trim();
+const team=document.getElementById("teamName").value.trim();
+if(!name||!phone||!team){alert("Please complete all fields.");return;}
+if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+alert("This player name is already registered.");return;
+}
+players.push({name,phone,team});
+saveData("dlsPlayers",players);
+document.getElementById("registerMessage").textContent="Registration successful!";
+document.getElementById("playerName").value="";
+document.getElementById("playerPhone").value="";
+document.getElementById("teamName").value="";
+render();
+}
+
+function createTournament(){
+const name=document.getElementById("tName").value.trim();
+const limit=Number(document.getElementById("tLimit").value);
+const format=document.getElementById("tFormat").value;
+if(!name){alert("Enter a tournament name.");return;}
+tournaments.push({id:Date.now(),name,limit,format,entries:[]});
+saveData("dlsTournaments",tournaments);
+document.getElementById("createMessage").textContent="Tournament created successfully!";
+document.getElementById("tName").value="";
+render();
+}
+
+function joinTournament(id){
+const player=prompt("Enter your registered player name:");
+if(!player)return;
+const p=players.find(x=>x.name.toLowerCase()===player.trim().toLowerCase());
+if(!p){alert("Register as a player first.");return;}
+const t=tournaments.find(x=>x.id===id);
+if(!t)return;
+if(t.entries.some(x=>x.toLowerCase()===p.name.toLowerCase())){
+alert("You have already joined.");return;
+}
+if(t.entries.length>=t.limit){alert("Tournament is full.");return;}
+t.entries.push(p.name);
+saveData("dlsTournaments",tournaments);
+render();
+alert("You have joined the tournament!");
+}
+
+function saveResult(){
+const tournament=Number(document.getElementById("adminTournament").value);
+const p1=document.getElementById("matchPlayer1").value.trim();
+const p2=document.getElementById("matchPlayer2").value.trim();
+const s1=Number(document.getElementById("score1").value);
+const s2=Number(document.getElementById("score2").value);
+if(!tournament||!p1||!p2||p1.toLowerCase()===p2.toLowerCase()||
+document.getElementById("score1").value===""||
+document.getElementById("score2").value===""||s1<0||s2<0){
+alert("Enter a valid tournament, two different players and scores.");return;
+}
+const t=tournaments.find(x=>x.id===tournament);
+if(!t||!t.entries.includes(p1)||!t.entries.includes(p2)){
+alert("Both players must be registered in this tournament.");return;
+}
+matches.push({tournament,p1,p2,s1,s2});
+saveData("dlsMatches",matches);
+document.getElementById("resultMessage").textContent="Result saved!";
+document.getElementById("matchPlayer1").value="";
+document.getElementById("matchPlayer2").value="";
+document.getElementById("score1").value="";
+document.getElementById("score2").value="";
+render();
+}
+
+function render(){
+document.getElementById("tournamentList").innerHTML=tournaments.length?
+tournaments.map(t=>`<div class="card"><h3>🏆 ${escapeHTML(t.name)}</h3><p>${escapeHTML(t.format)}</p><p>Players: ${t.entries.length}/${t.limit}</p><button onclick="joinTournament(${t.id})">Join Tournament</button></div>`).join(""):'<p class="empty">No tournaments yet. Create the first one!</p>';
+
+document.getElementById("playerList").innerHTML=players.length?
+players.map(p=>`<p>${escapeHTML(p.name)} — ${escapeHTML(p.team)}</p>`).join(""):'<p>No registered players yet.</p>';
+
+document.getElementById("adminTournament").innerHTML=tournaments.map(t=>`<option value="${t.id}">${escapeHTML(t.name)}</option>`).join("");
+
+document.getElementById("matchHistory").innerHTML=matches.length?
+matches.map(m=>`<p>${escapeHTML(m.p1)} ${m.s1} - ${m.s2} ${escapeHTML(m.p2)}</p>`).join(""):'<p>No results recorded yet.</p>';
+
+const stats={};
+players.forEach(p=>stats[p.name]={played:0,won:0,points:0});
+matches.forEach(m=>{
+if(!stats[m.p1])stats[m.p1]={played:0,won:0,points:0};
+if(!stats[m.p2])stats[m.p2]={played:0,won:0,points:0};
+stats[m.p1].played++;stats[m.p2].played++;
+if(m.s1>m.s2){stats[m.p1].won++;stats[m.p1].points+=3;}
+else if(m.s2>m.s1){stats[m.p2].won++;stats[m.p2].points+=3;}
+else{stats[m.p1].points++;stats[m.p2].points++;}
+});
+document.getElementById("standingsBody").innerHTML=Object.entries(stats).sort((a,b)=>b[1].points-a[1].points).map(([n,s])=>`<tr><td>${escapeHTML(n)}</td><td>${s.played}</td><td>${s.won}</td><td>${s.points}</td></tr>`).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+render();
+</script>
 </body>
-  </html>
-  
+</html>
