@@ -168,6 +168,12 @@ Built for South African DLS players.
 </footer>
 
 <script>
+const { createClient } = window.supabase;
+const SUPABASE_URL = 'https://wdglttygqzhwtotchi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Uj1mAHbJNoAxBMGoSYl9ww_F_5F9lIN';
+const supabaseClient = createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY);
 const getData=(key,fallback)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
 const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
 let players=getData("dlsPlayers",[]);
